@@ -15,7 +15,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
               <p className="text-xs text-ink-soft">Client portal</p>
             </div>
           </div>
-          <a href="tel:+15035550100" className="text-sm font-medium text-ink-soft hover:text-ink">
+          <a href="tel:+15035550100" className="shrink-0 whitespace-nowrap text-sm font-medium text-ink-soft hover:text-ink">
             (503) 555-0100
           </a>
         </div>
