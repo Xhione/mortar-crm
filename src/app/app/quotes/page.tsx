@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { shortDate, timeAgo } from "@/lib/dates";
 import { money } from "@/lib/money";
 import { totalOf } from "@/lib/queries";
+import { plural } from "@/lib/plural";
 
 export const metadata: Metadata = { title: "Quotes" };
 
@@ -33,8 +34,8 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
       <PageHeader kicker="Sales" title="Quotes" />
       <div className="mb-6 grid gap-px border border-line bg-line sm:grid-cols-3">
         {[
-          ["Waiting for a signature", money(out.reduce((s, q) => s + totalOf(q), 0), true), `${out.length} quotes`],
-          ["Win rate", `${winRate}%`, `${decided.length} quotes decided`],
+          ["Waiting for a signature", money(out.reduce((s, q) => s + totalOf(q), 0), true), plural(out.length, "quote")],
+          ["Win rate", `${winRate}%`, `${plural(decided.length, "quote")} decided`],
           ["Drafts", String(all.filter((q) => q.status === "DRAFT").length), "not sent yet"],
         ].map(([l, v, n]) => (
           <div key={l} className="bg-panel px-5 py-4">

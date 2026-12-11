@@ -145,14 +145,20 @@ export default async function PortalPage({ params, searchParams }: { params: Pro
               .filter((i) => i.status === "PAID")
               .sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0))
               .map((inv) => (
-                <li key={inv.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 text-sm">
-                  <span className="font-mono text-xs text-ink-soft">{docNumber("INV", inv.number)}</span>
-                  <span className="min-w-0 flex-1">{inv.description}</span>
-                  <StatusPill status="PAID" />
-                  <span className="tabular font-semibold">{money(inv.amountCents)}</span>
-                  <a href={`/api/pdf/invoice/${inv.id}?t=${token}`} target="_blank" rel="noreferrer" className="text-ink-soft hover:text-ink" aria-label={`Receipt for ${docNumber("INV", inv.number)}`}>
-                    <FileDown className="size-4" />
-                  </a>
+                <li key={inv.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 px-5 py-3 text-sm sm:flex">
+                  <span className="col-span-2 flex min-w-0 items-baseline gap-3 sm:flex-1">
+                    <span className="shrink-0 font-mono text-xs text-ink-soft">{docNumber("INV", inv.number)}</span>
+                    <span className="min-w-0">{inv.description}</span>
+                  </span>
+                  <span className="justify-self-start">
+                    <StatusPill status="PAID" />
+                  </span>
+                  <span className="flex items-center gap-4">
+                    <span className="tabular font-semibold">{money(inv.amountCents)}</span>
+                    <a href={`/api/pdf/invoice/${inv.id}?t=${token}`} target="_blank" rel="noreferrer" className="text-ink-soft hover:text-ink" aria-label={`Receipt for ${docNumber("INV", inv.number)}`}>
+                      <FileDown className="size-4" />
+                    </a>
+                  </span>
                 </li>
               ))}
           </ul>

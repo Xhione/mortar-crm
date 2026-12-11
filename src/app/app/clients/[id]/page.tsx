@@ -75,11 +75,16 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
                 const q = mainQuote(j.quotes);
                 return (
                   <li key={j.id}>
-                    <Link href={`/app/jobs/${j.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 hover:bg-paper">
-                      <span className="w-16 font-mono text-xs text-ink-soft">{docNumber("J", j.number)}</span>
-                      <span className="min-w-0 flex-1 text-sm font-medium">{j.title}</span>
-                      <StagePill stage={j.stage} />
-                      <span className="tabular w-24 text-right text-sm">{q ? money(totalOf(q), true) : "—"}</span>
+                    {/* Phone: number and title on one line, stage and value below. Wider screens: one row. */}
+                    <Link href={`/app/jobs/${j.id}`} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 px-5 py-3 hover:bg-paper sm:flex">
+                      <span className="col-span-2 flex min-w-0 items-baseline gap-3 sm:flex-1">
+                        <span className="w-16 shrink-0 font-mono text-xs text-ink-soft">{docNumber("J", j.number)}</span>
+                        <span className="min-w-0 text-sm font-medium">{j.title}</span>
+                      </span>
+                      <span className="justify-self-start">
+                        <StagePill stage={j.stage} />
+                      </span>
+                      <span className="tabular text-right text-sm sm:w-24">{q ? money(totalOf(q), true) : "—"}</span>
                     </Link>
                   </li>
                 );
@@ -90,11 +95,15 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             <CardHead title="Invoices" />
             <ul className="divide-y divide-line">
               {client.invoices.map((inv) => (
-                <li key={inv.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 text-sm">
-                  <span className="w-20 font-mono text-xs text-ink-soft">{docNumber("INV", inv.number)}</span>
-                  <span className="min-w-0 flex-1 truncate">{inv.description}</span>
-                  <StatusPill status={invoiceState(inv, today)} />
-                  <span className="tabular w-24 text-right font-semibold">{money(inv.amountCents)}</span>
+                <li key={inv.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 px-5 py-3 text-sm sm:flex">
+                  <span className="col-span-2 flex min-w-0 items-baseline gap-3 sm:flex-1">
+                    <span className="w-20 shrink-0 font-mono text-xs text-ink-soft">{docNumber("INV", inv.number)}</span>
+                    <span className="min-w-0 sm:truncate">{inv.description}</span>
+                  </span>
+                  <span className="justify-self-start">
+                    <StatusPill status={invoiceState(inv, today)} />
+                  </span>
+                  <span className="tabular text-right font-semibold sm:w-24">{money(inv.amountCents)}</span>
                 </li>
               ))}
               {!client.invoices.length && <li className="px-5 py-6 text-center text-sm text-ink-soft">No invoices yet.</li>}

@@ -9,6 +9,7 @@ import { day } from "@/lib/demo-data";
 import { docNumber, money } from "@/lib/money";
 import { totalOf } from "@/lib/queries";
 import { timeAgo, shortDate } from "@/lib/dates";
+import { plural } from "@/lib/plural";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -75,7 +76,7 @@ export default async function Dashboard() {
           <RevenueChart months={months} />
         </Card>
         <Card>
-          <CardHead title="Needs attention" hint={attention.length ? `${attention.length} things` : "All clear"} />
+          <CardHead title="Needs attention" hint={attention.length ? plural(attention.length, "thing") : "All clear"} />
           <ul className="divide-y divide-line">
             {attention.slice(0, 6).map((a) => (
               <li key={a.key}>

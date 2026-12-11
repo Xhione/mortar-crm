@@ -15,6 +15,7 @@ import { moveJob } from "../actions";
 import { createQuote } from "@/app/app/quotes/actions";
 import { markPaid, sendInvoice } from "@/app/app/invoices/actions";
 import { DetailsForm, InvoiceForm, NoteForm } from "./job-forms";
+import { plural } from "@/lib/plural";
 
 export const metadata: Metadata = { title: "Job" };
 
@@ -141,7 +142,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                     <div>
                       <p className="tabular text-[32px] leading-none font-semibold tracking-[-0.03em]">{money(total)}</p>
                       <p className="mt-1.5 text-xs text-ink-soft">
-                        {quote.items.length} lines · tax on materials {(quote.taxBp / 100).toFixed(2)}%
+                        {plural(quote.items.length, "line")} · tax on materials {(quote.taxBp / 100).toFixed(2)}%
                         {quote.status === "ACCEPTED" && quote.signedName && ` · signed by ${quote.signedName}${quote.decidedAt ? ` on ${shortDate(quote.decidedAt)}` : ""}`}
                         {quote.status === "SENT" && quote.sentAt && ` · sent ${timeAgo(quote.sentAt)}`}
                       </p>
