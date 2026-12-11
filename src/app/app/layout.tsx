@@ -17,7 +17,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     : await Promise.all([db.job.count({ where: { stage: "LEAD" } }), db.invoice.count({ where: { status: "SENT", dueDate: { lt: day(0) } } })]);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[236px_1fr]">
       <aside className="z-30 flex flex-col gap-3 bg-ink p-3 text-white lg:sticky lg:top-0 lg:h-dvh lg:gap-8 lg:p-4">
         <div className="flex items-center justify-between lg:block">
           <Link href={crew ? "/app/schedule" : "/app"} className="flex items-center gap-2.5 px-2 py-1 text-[17px] font-bold tracking-tight">

@@ -96,7 +96,7 @@ export function JobBoard({ jobs, role }: { jobs: BoardJob[]; role: Role }) {
                         setDrag(null);
                         setOver(null);
                       }}
-                      className={`group border border-line bg-panel transition ${drag?.id === j.id ? "opacity-40" : "hover:border-ink hover:shadow-[3px_3px_0_var(--color-ink)]"}`}
+                      className={`group relative border border-line bg-panel transition ${drag?.id === j.id ? "opacity-40" : "hover:border-ink hover:shadow-[3px_3px_0_var(--color-ink)]"}`}
                     >
                       <Link href={`/app/jobs/${j.id}`} className="block p-3" draggable={false}>
                         <div className="flex items-start justify-between gap-2">
