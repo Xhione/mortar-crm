@@ -1,0 +1,195 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// OWNER: everything. OFFICE: clients, jobs, quotes, invoices. CREW: only their own jobs, no money.
+enum Role {
+  OWNER
+  OFFICE
+  CREW
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String
+  role         Role
+  /// colour of the person's jobs on the schedule
+  color        String          @default("#2453ff")
+  /// one-click demo account (works only when DEMO_MODE=true)
+  demo         Boolean         @default(false)
+  assignments  JobAssignment[]
+  activity     Activity[]
+  createdAt    DateTime        @default(now())
+}
+
+model Client {
+  id          String     @id @default(cuid())
+  name        String
+  company     String     @default("")
+  email       String
+  phone       String     @default("")
+  address     String     @default("")
+  notes       String     @default("")
+  /// secret part of the client portal link
+  portalToken String     @unique
+  sample      Boolean    @default(false)
+  jobs        Job[]
+  invoices    Invoice[]
+  activity    Activity[]
+  createdAt   DateTime   @default(now())
+}
+
+enum Stage {
+  LEAD
+  ESTIMATING
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CLOSED
+  LOST
+}
+
+model Job {
+  id          String          @id @default(cuid())
+  number      Int             @unique
+  title       String
+  address     String          @default("")
+  description String          @default("")
+  stage       Stage           @default(LEAD)
+  /// first and last working day (dates only, stored at 00:00 UTC)
+  startDate   DateTime?
+  endDate     DateTime?
+  clientId    String
+  client      Client          @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  crew        JobAssignment[]
+  quotes      Quote[]
+  invoices    Invoice[]
+  activity    Activity[]
+  sample      Boolean         @default(false)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([stage])
+}
+
+model JobAssignment {
+  jobId  String
+  userId String
+  job    Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([jobId, userId])
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+}
+
+model Quote {
+  id           String      @id @default(cuid())
+  number       Int         @unique
+  jobId        String
+  job          Job         @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  status       QuoteStatus @default(DRAFT)
+  /// sales tax on materials, in basis points (825 = 8.25%)
+  taxBp        Int         @default(825)
+  /// share of the total asked up front when the quote is accepted
+  depositPct   Int         @default(30)
+  notes        String      @default("")
+  validUntil   DateTime?
+  sentAt       DateTime?
+  decidedAt    DateTime?
+  /// name the client typed when accepting (simple e-signature)
+  signedName   String      @default("")
+  items        QuoteItem[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+enum ItemKind {
+  LABOR
+  MATERIAL
+  OTHER
+}
+
+model QuoteItem {
+  id          String   @id @default(cuid())
+  quoteId     String
+  quote       Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  kind        ItemKind
+  description String
+  unit        String
+  /// quantity in hundredths (250 = 2.5)
+  qty         Int
+  unitCents   Int
+  position    Int      @default(0)
+}
+
+/// The company's own prices. The estimate builder (AI or rules) only uses these.
+model PriceItem {
+  id        String   @id @default(cuid())
+  name      String
+  kind      ItemKind
+  unit      String
+  unitCents Int
+  /// words that point to this item in a job description
+  keywords  String[]
+  trade     String
+  createdAt DateTime @default(now())
+}
+
+enum InvoiceKind {
+  DEPOSIT
+  PROGRESS
+  FINAL
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  VOID
+}
+
+model Invoice {
+  id              String        @id @default(cuid())
+  number          Int           @unique
+  jobId           String
+  job             Job           @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  clientId        String
+  client          Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  kind            InvoiceKind
+  description     String
+  amountCents     Int
+  status          InvoiceStatus @default(DRAFT)
+  dueDate         DateTime
+  sentAt          DateTime?
+  paidAt          DateTime?
+  stripeSessionId String?       @unique
+  createdAt       DateTime      @default(now())
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  kind      String
+  text      String
+  jobId     String?
+  job       Job?     @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  clientId  String?
+  client    Client?  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  @@index([jobId, createdAt])
+}

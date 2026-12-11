@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Drafting paper, ink and a safety-orange accent */
+  --color-paper: #f4f2ec;
+  --color-panel: #ffffff;
+  --color-ink: #15171c;
+  --color-ink-soft: #5b6170;
+  --color-ink-faint: #8b909c;
+  --color-line: #e2ded3;
+  --color-line-strong: #c9c4b6;
+  --color-orange: #ff5b14;
+  --color-orange-soft: #fff0e8;
+  --color-blue: #2453ff;
+  --color-green: #12924a;
+  --color-amber: #b77400;
+  --color-red: #d63a31;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+::selection {
+  background: var(--color-orange);
+  color: white;
+}
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint grid for the marketing page and empty states */
+.blueprint {
+  background-image:
+    linear-gradient(to right, rgb(36 83 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 83 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgb(36 83 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 83 255 / 0.035) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+}
+
+/* Buttons with a hard offset shadow that "press" down */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--color-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition:
+    transform 0.12s var(--ease-out),
+    box-shadow 0.12s var(--ease-out),
+    background-color 0.15s;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.5s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .btn,
+  .btn:hover,
+  .btn:active {
+    transition: none;
+    transform: none;
+  }
+}
