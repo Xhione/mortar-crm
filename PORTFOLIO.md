@@ -30,5 +30,5 @@ Next.js · React · TypeScript · PostgreSQL · Prisma · Stripe · CRM · API I
 6. Quote PDF
 
 ## Links
-Live demo: (after deploy)
-GitHub: (after the repository is created)
+Live demo: https://mortar-crm.vercel.app
+GitHub: https://github.com/Xhione/mortar-crm

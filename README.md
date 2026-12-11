@@ -4,6 +4,8 @@ A full-stack CRM for a small remodeling company. It covers the office work from 
 
 The demo runs a fictional company, **Harbor & Pine Renovations**, with live jobs, quotes waiting for a signature and an overdue invoice. Everything is restored every night.
 
+**Live demo:** https://mortar-crm.vercel.app (pick a role on the sign-in page, no password)
+
 ## What it does
 
 - **Jobs board**: six stages from *New lead* to *Paid & closed*. Drag a card to move it; on a phone there is a "Move to" menu. Cards show the value, dates, crew and what is stuck ("Invoice overdue", "Waiting for signature").
