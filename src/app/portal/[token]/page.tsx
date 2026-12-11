@@ -64,7 +64,7 @@ export default async function PortalPage({ params, searchParams }: { params: Pro
               <span className="grid size-11 place-items-center bg-orange text-white">
                 <FileSignature className="size-5" />
               </span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 basis-52">
                 <p className="font-semibold">Quote for {q.job.title}</p>
                 <p className="text-sm text-ink-soft">
                   {docNumber("Q", q.number)} · {money(totalOf(q))}
@@ -83,7 +83,7 @@ export default async function PortalPage({ params, searchParams }: { params: Pro
                 <span className={`grid size-11 place-items-center text-white ${late ? "bg-red" : "bg-ink"}`}>
                   <Receipt className="size-5" />
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-52">
                   <p className="font-semibold">{inv.description.split(":")[0]} for {inv.job.title}</p>
                   <p className={`text-sm ${late ? "font-medium text-red" : "text-ink-soft"}`}>
                     {docNumber("INV", inv.number)} · {late ? `was due ${shortDate(inv.dueDate)}` : `due ${shortDate(inv.dueDate)}`}
